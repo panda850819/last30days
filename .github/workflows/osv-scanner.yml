@@ -10,7 +10,7 @@ permissions: {}
 jobs:
   # Report-only: findings never fail the job; scanner errors do.
   scan-scheduled:
-    runs-on: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && 'ubuntu-latest' || fromJSON('["self-hosted","lab","public-isolated"]') }}
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       contents: read
